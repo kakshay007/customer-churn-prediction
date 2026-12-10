@@ -1,12 +1,12 @@
 # Telco Customer Churn Prediction
 
+An end-to-end machine learning project that predicts customer churn using telecommunications customer data. The project includes exploratory data analysis, model development, threshold optimization, model evaluation, feature importance analysis, and an interactive Streamlit web application.
+
 ## Project Overview
 
 Customer churn is a major challenge for telecommunications companies, as losing existing customers can directly impact revenue and long-term business growth.
 
 This project uses machine learning to analyze customer data and predict whether a customer is likely to discontinue their telecommunications service.
-
-The project follows an end-to-end machine learning workflow, including data cleaning, exploratory data analysis (EDA), feature preprocessing, model training, evaluation, classification threshold optimization, and feature importance analysis.
 
 Four classification algorithms were implemented and compared:
 
@@ -15,7 +15,9 @@ Four classification algorithms were implemented and compared:
 - Random Forest
 - Gradient Boosting
 
-The objective is not only to predict customer churn but also to identify the key factors associated with customer attrition and derive actionable business insights.
+The project follows an end-to-end machine learning workflow, from data cleaning and exploratory analysis to model evaluation and an interactive prediction interface.
+
+The final application allows users to enter customer information, estimate churn probability, assess customer risk, and download individual prediction reports.
 
 ## Business Problem
 
@@ -26,7 +28,7 @@ This project addresses the following questions:
 - Can customer churn be predicted using historical customer information?
 - Which customer characteristics are most strongly associated with churn?
 - How can classification thresholds be adjusted to identify more potential churners?
-- What insights can help businesses develop better customer retention strategies?
+- How can machine learning predictions support customer retention strategies?
 
 ## Project Objectives
 
@@ -36,15 +38,18 @@ This project addresses the following questions:
 - Evaluate model performance using appropriate classification metrics.
 - Optimize the classification threshold to improve churn detection.
 - Identify influential customer attributes and derive business insights.
+- Develop an interactive web application for individual customer churn prediction.
 
 ## Dataset Description
 
 The project uses the **Telco Customer Churn dataset**, which contains customer-level information from a telecommunications company.
 
-- **Total records:** 7,043
-- **Total original features:** 21
-- **Target variable:** `Churn`
-- **Target classes:** Yes (customer churned) and No (customer retained)
+| Dataset Attribute | Description |
+|---|---|
+| Total records | 7,043 |
+| Original features | 21 |
+| Target variable | `Churn` |
+| Target classes | Yes (churned) and No (retained) |
 
 The dataset includes information about:
 
@@ -66,8 +71,6 @@ The original `customerID` column was excluded from model training because it ser
 
 ## Technology Stack
 
-The following tools and libraries were used to develop this project:
-
 | Technology | Purpose |
 |---|---|
 | Python | Programming language |
@@ -76,6 +79,8 @@ The following tools and libraries were used to develop this project:
 | Matplotlib | Data visualization |
 | Seaborn | Statistical visualization |
 | Scikit-learn | Machine learning and model evaluation |
+| Joblib | Model serialization and loading |
+| Streamlit | Interactive web application |
 | Jupyter Notebook | Interactive development and experimentation |
 | Git & GitHub | Version control and project hosting |
 
@@ -84,22 +89,48 @@ The following tools and libraries were used to develop this project:
 ```text
 customer-churn-prediction/
 │
+├── app/
+│   └── streamlit_app.py
+│
 ├── data/
 │   └── Telco-Customer-Churn.csv
+│
+├── images/
+│   ├── confusion_matrix.png
+│   ├── roc_curve.png
+│   ├── feature_importance.png
+│   ├── model_comparison.png
+│   ├── app_main.png
+│   └── app_prediction.png
+│
+├── models/
+│   └── best_churn_model.joblib   (generated locally)
 │
 ├── notebooks/
 │   └── 01_data_understanding.ipynb
 │
+├── src/
+│   ├── data_preprocessing.py
+│   ├── train_model.py
+│   ├── predict.py
+│   ├── plot_confusion_matrix.py
+│   ├── plot_roc_curve.py
+│   ├── plot_feature_importance.py
+│   └── plot_model_comparison.py
+│
+├── .gitignore
 ├── README.md
-├── requirements.txt
-└── .gitignore
+└── requirements.txt
 ```
+
+**Note:** The trained model artifact is generated locally and excluded from GitHub through `.gitignore`. Run the model training script before launching the application.
 
 ## Methodology
 
 The project follows a structured machine learning workflow.
 
 ### 1. Data Cleaning
+
 - Checked for missing values and duplicate records.
 - Converted `TotalCharges` into a numeric data type.
 - Handled 11 blank `TotalCharges` values by replacing them with 0, as these records corresponded to customers with zero tenure.
@@ -107,31 +138,37 @@ The project follows a structured machine learning workflow.
 - Encoded the target variable: Yes = 1 and No = 0.
 
 ### 2. Exploratory Data Analysis (EDA)
+
 - Analyzed the distribution of customer churn.
 - Examined churn patterns across contract types, payment methods, and subscribed services.
 - Investigated customer characteristics associated with higher churn rates.
 
 ### 3. Data Preprocessing
+
 - Applied StandardScaler to numerical features.
 - Applied OneHotEncoder to categorical features.
 - Used a ColumnTransformer to combine preprocessing steps.
+- Integrated preprocessing and model training using Scikit-learn Pipelines.
 
 ### 4. Train-Test Split
+
 - Split the dataset into 80% training data and 20% testing data.
 - Used stratified sampling to preserve the target class distribution.
-- Set random_state=42 for reproducibility.
+- Set `random_state=42` for reproducibility.
 
 ### 5. Model Training
+
 Trained and compared four classification algorithms:
+
 - Logistic Regression
 - Decision Tree
 - Random Forest
 - Gradient Boosting
 
-Preprocessing and model training were integrated using Scikit-learn Pipelines.
-
 ### 6. Model Evaluation
+
 Evaluated the models using:
+
 - Accuracy
 - Precision
 - Recall
@@ -139,9 +176,11 @@ Evaluated the models using:
 - ROC-AUC
 
 ### 7. Threshold Optimization
+
 Explored different classification thresholds using validation data and selected 0.35 based on the validation F1-score to improve churn detection.
 
 ### 8. Feature Importance
+
 Used model-based feature importance and permutation importance to identify influential predictors of customer churn.
 
 ## Model Performance and Results
@@ -181,10 +220,9 @@ The optimized threshold produced the following test results:
 | Actual: No Churn | 836 | 199 |
 | Actual: Churn | 110 | 264 |
 
-Lowering the threshold increased churn recall from 0.51 to 0.71, allowing the model to identify more actual churners.
+Lowering the threshold increased churn recall from approximately 0.51 to 0.71, allowing the model to identify more actual churners.
 
 However, this improvement came at the cost of increased false positives and reduced overall accuracy. This illustrates the trade-off between identifying more potential churners and incorrectly flagging customers who would otherwise remain.
-
 
 ## Model Evaluation Visualizations
 
@@ -210,10 +248,9 @@ This chart highlights the features that contribute most to the Gradient Boosting
 
 ### 4. Model Performance Comparison
 
-Comparison of four machine learning models across Accuracy, Precision, Recall, F1 Score, and ROC-AUC.
+Comparison of four machine learning models across Accuracy, Precision, Recall, F1-score, and ROC-AUC.
 
 ![Model Comparison](images/model_comparison.png)
-
 
 ## Feature Importance Analysis
 
@@ -239,7 +276,43 @@ Contract type was the most influential feature in the model-based analysis, foll
 
 Permutation importance also identified Contract and tenure as the two strongest predictors based on their impact on validation ROC-AUC.
 
-*Note: Feature importance indicates predictive contribution within the model and does not establish a causal relationship with customer churn.*
+*Note: Feature importance indicates predictive contribution within the model and does not establish a causal relationship with customer churn. Correlated features may share predictive information.*
+
+## Interactive Web Application
+
+An interactive web application was developed using Streamlit to make the trained machine learning model accessible through a user-friendly interface.
+
+Users can enter customer information and obtain individual churn predictions without writing Python code.
+
+### 1. Application Interface
+
+The application provides structured input sections for customer demographics, subscribed services, account information, and billing details.
+
+![Streamlit Application Interface](images/app_main.png)
+
+### 2. Prediction Results
+
+The prediction interface displays:
+
+- Estimated churn probability.
+- Classification threshold.
+- Customer risk category.
+- Visual probability gauge.
+- Predicted outcome: Likely to Churn or Likely to Stay.
+
+![Streamlit Prediction Results](images/app_prediction.png)
+
+### Application Features
+
+- **Interactive customer inputs:** Collects 19 customer attributes required by the trained model.
+- **Dynamic service selections:** Automatically adjusts dependent service fields based on phone and internet subscriptions.
+- **Churn probability estimation:** Calculates the probability of customer churn using the trained Gradient Boosting model.
+- **Classification threshold:** Applies the optimized 0.35 threshold to determine the predicted outcome.
+- **Risk categorization:** Groups predicted probabilities into Low (below 20%), Moderate (20% to below 50%), and High (50% or above) risk categories.
+- **Visual probability gauge:** Presents the estimated churn probability graphically.
+- **CSV report download:** Allows users to download customer information, predicted probability, classification threshold, predicted outcome, and risk category.
+
+*Note: Risk categories are additional presentation labels based on probability ranges. They are not separately trained or statistically validated risk classes.*
 
 ## Business Insights
 
@@ -283,11 +356,13 @@ python -m venv churn-env
 Activate the environment:
 
 **macOS / Linux**
+
 ```bash
 source churn-env/bin/activate
 ```
 
 **Windows**
+
 ```bash
 churn-env\Scripts\activate
 ```
@@ -298,7 +373,9 @@ churn-env\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 4. Launch Jupyter Notebook
+### 4. Explore the Dataset
+
+Launch Jupyter Notebook:
 
 ```bash
 jupyter notebook
@@ -310,7 +387,39 @@ Navigate to:
 notebooks/01_data_understanding.ipynb
 ```
 
-Run the notebook cells sequentially to reproduce the analysis and model experiments.
+Run the notebook cells sequentially to reproduce the exploratory analysis and model experiments.
+
+### 5. Train the Model
+
+The trained model artifact is not included in the repository. Generate it locally by running:
+
+```bash
+python src/train_model.py
+```
+
+This script trains and evaluates the models, optimizes the classification threshold, and saves the selected model and threshold to:
+
+```text
+models/best_churn_model.joblib
+```
+
+### 6. Run an Individual Prediction
+
+```bash
+python src/predict.py
+```
+
+### 7. Launch the Streamlit Application
+
+```bash
+streamlit run app/streamlit_app.py
+```
+
+Open the local application in your browser:
+
+```text
+http://localhost:8501
+```
 
 ## Future Improvements
 
@@ -319,10 +428,10 @@ Potential extensions to this project include:
 - Experimenting with advanced classification algorithms and hyperparameter tuning.
 - Applying cross-validation for more robust model evaluation.
 - Exploring techniques to address class imbalance.
-- Developing an interactive dashboard for customer churn analysis.
-- Building a prediction interface for evaluating individual customer churn risk.
 - Investigating model explainability using SHAP or similar techniques.
-- Deploying the trained model as a web application or API.
+- Adding batch prediction for multiple customer records.
+- Deploying the application to a cloud hosting platform.
+- Monitoring model performance and data drift over time.
 
 ## Dataset Source and Acknowledgements
 
@@ -339,11 +448,9 @@ Credit goes to IBM for providing the sample dataset and associated learning reso
 
 ## Project Status
 
-**Status:** Initial machine learning analysis completed.
+**Status: End-to-end machine learning project with an interactive local web application completed.**
 
-Further improvements, including model deployment, automated prediction, and interactive visualization, are planned for future development.
-
----
+The project includes data analysis, model development, evaluation, threshold optimization, feature importance analysis, and an interactive Streamlit prediction interface.
 
 ## Author
 
