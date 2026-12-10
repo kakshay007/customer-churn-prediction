@@ -185,6 +185,36 @@ Lowering the threshold increased churn recall from 0.51 to 0.71, allowing the mo
 
 However, this improvement came at the cost of increased false positives and reduced overall accuracy. This illustrates the trade-off between identifying more potential churners and incorrectly flagging customers who would otherwise remain.
 
+
+## Model Evaluation Visualizations
+
+### 1. Confusion Matrix
+
+The confusion matrix illustrates the model's classification performance at the optimized threshold of 0.35.
+
+![Confusion Matrix](images/confusion_matrix.png)
+
+### 2. ROC Curve
+
+The ROC curve evaluates the model's ability to distinguish between customers who churn and those who do not.
+
+**ROC-AUC: 0.8452**
+
+![ROC Curve](images/roc_curve.png)
+
+### 3. Feature Importance
+
+This chart highlights the features that contribute most to the Gradient Boosting model's predictions.
+
+![Feature Importance](images/feature_importance.png)
+
+### 4. Model Performance Comparison
+
+Comparison of four machine learning models across Accuracy, Precision, Recall, F1 Score, and ROC-AUC.
+
+![Model Comparison](images/model_comparison.png)
+
+
 ## Feature Importance Analysis
 
 Feature importance was examined using two approaches:
